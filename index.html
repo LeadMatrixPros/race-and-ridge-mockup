@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Race &amp; Ridge | The Race Collection, Winter 2026–27</title>
+<meta name="description" content="Race &amp; Ridge: nine down ski jackets in racing colours. Winter 2026–27.">
+<meta name="theme-color" content="#10242B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310242B'/%3E%3Cpath d='M32 0v64' stroke='%23F26B1D' stroke-width='3'/%3E%3Crect x='25' y='30' width='14' height='24' rx='7' fill='%2310242B' stroke='%23F26B1D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro-on")})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#collection">Skip to the collection</a>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-half intro-l"></div>
+  <div class="intro-half intro-r"></div>
+  <div class="intro-zip"><i></i></div>
+  <p class="intro-mark">Race <span>&amp;</span> Ridge</p>
+</div>
+
+<div class="zip" aria-hidden="true"><i id="zipPull"></i></div>
+
+<div class="strip">
+  <span>Complimentary two-day shipping in the US</span>
+  <span>Winter 2026–27 orders are open</span>
+  <span>Returns within 30 days</span>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-left">
+    <button class="icon-btn hdr-menu" id="menuOpen" aria-label="Open menu" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+    <nav class="hdr-nav" aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#glacier">Glacier</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#films">Films</a>
+    </nav>
+  </div>
+  <a class="mark" href="#top" aria-label="Race and Ridge, back to top">Race <span>&amp;</span> Ridge</a>
+  <div class="hdr-tools">
+    <button class="icon-btn" id="searchBtn" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+    <button class="icon-btn bag-btn" popovertarget="bag" aria-label="Bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="bag-count" id="bagCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<div class="bag" id="bag" popover>
+  <p class="bag-title">Your bag</p>
+  <ul class="bag-list" id="bagList"></ul>
+  <p class="bag-empty" id="bagEmpty">Nothing here yet. <a href="#glacier">Start with the Glacier.</a></p>
+  <p class="bag-total" id="bagTotal" hidden></p>
+</div>
+
+<main id="top">
+
+<section class="hero" id="hero" aria-label="Campaign film">
+  <video class="hero-video" id="heroVideo" muted autoplay loop playsinline preload="metadata" poster="media/hero-glacier-tester-1-poster.jpg">
+    <source src="media/film-glacier-tester-1.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-copy">
+    <p class="kicker">Winter 2026–27</p>
+    <h1 class="stretch"><span>The Race</span> <span>Collection</span></h1>
+    <p class="hero-sub">Nine down jackets in racing colours, made for first chair and the walk back into town.</p>
+    <p class="hero-links">
+      <a class="ulink" href="#glacier">Shop the Glacier</a>
+      <button class="ulink" data-film="media/film-glacier-tester-1.mp4" data-title="Glacier">Watch the film</button>
+    </p>
+  </div>
+  <div class="hero-ctrl">
+    <button class="sound-btn" id="heroSound" aria-pressed="false">
+      <svg class="i-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      <svg class="i-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+      <span class="sound-label">Click sound on</span>
+    </button>
+    <button class="round-btn" id="heroToggle" aria-label="Pause the film" aria-pressed="false">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l9 6-9 6V6Z"/></svg>
+    </button>
+  </div>
+</section>
+
+<section class="rack" id="collection">
+  <header class="sec-head">
+    <p class="kicker">Winter 2026–27</p>
+    <h2 class="stretch">The Rack</h2>
+    <p class="sec-sub">All nine jackets on one rail. Drag it, or pick a colour.</p>
+  </header>
+
+  <div class="rail" id="rail" role="listbox" aria-label="The nine jackets" aria-orientation="horizontal">
+    <div class="rail-bar"></div>
+    <div class="rail-track" id="railTrack"></div>
+    <button class="round-btn rail-arrow rail-prev" id="railPrev" aria-label="Previous jacket">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+    </button>
+    <button class="round-btn rail-arrow rail-next" id="railNext" aria-label="Next jacket">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="rack-detail">
+    <div class="rd-name">
+      <h3 id="rdName">Glacier</h3>
+      <p id="rdWay">Cobalt Flame</p>
+    </div>
+    <div class="rd-swatches" id="rdSwatches" role="group" aria-label="Colourways"></div>
+    <p class="rd-price" id="rdPrice">$1,950</p>
+    <button class="btn" id="rdCta">Discover Glacier</button>
+  </div>
+</section>
+
+<section class="glacier" id="glacier">
+  <header class="g-head">
+    <p class="kicker">The lead jacket</p>
+    <h2 class="stretch">Glacier</h2>
+    <p class="g-way">Cobalt Flame</p>
+    <p class="g-lede">Royal blue down under a slate yoke, closed with flame zips. Number 21 sits on the chest and both sleeves.</p>
+  </header>
+
+  <div class="an" id="anatomy">
+    <ul class="an-col an-left">
+      <li class="an-item" data-px=".270" data-py=".215">
+        <h3>Helmet hood</h3>
+        <p>Cut to fit over a helmet. Two flame cord rings cinch it with gloves on, and it zips off for town.</p>
+      </li>
+      <li class="an-item" data-px=".344" data-py=".543">
+        <h3>800-fill down</h3>
+        <p>Goose down in deep box baffles. Comfortable to −25 °C on a slow lift.</p>
+      </li>
+      <li class="an-item" data-px=".104" data-py=".736">
+        <h3>Lift-pass pocket</h3>
+        <p>On the forearm at gate height, behind a flame zip.</p>
+      </li>
+    </ul>
+    <figure class="an-jacket">
+      <img id="anImg" src="media/jacket-glacier.png" alt="Glacier jacket in Cobalt Flame, front view: royal blue down, slate shoulder yoke, orange zips and number 21 on the chest" width="810" height="908">
+    </figure>
+    <ul class="an-col an-right">
+      <li class="an-item" data-px=".801" data-py=".257">
+        <h3>Slate yoke</h3>
+        <p>A tougher woven panel across the shoulders, where skis rest and snow lands.</p>
+      </li>
+      <li class="an-item" data-px=".659" data-py=".400">
+        <h3>Number 21</h3>
+        <p>A race-bib panel on the chest and both sleeves. Stitched on, never printed.</p>
+      </li>
+      <li class="an-item" data-px=".501" data-py=".631">
+        <h3>Flame two-way zip</h3>
+        <p>Opens from the hem on the lift and from the collar on the climb.</p>
+      </li>
+      <li class="an-item" data-px=".851" data-py=".950">
+        <h3>Storm cuffs</h3>
+        <p>Flame inner cuffs seal over a glove. A snap skirt closes the hem in deep snow.</p>
+      </li>
+    </ul>
+    <svg class="an-lines" id="anLines" aria-hidden="true"></svg>
+  </div>
+
+  <div class="g-split">
+    <figure class="g-film">
+      <video id="detailVideo" muted loop playsinline preload="metadata" poster="media/detail-poster.jpg">
+        <source src="media/detail.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <figure class="g-worn">
+      <img src="media/off-front.jpg" alt="A skier wearing the Glacier jacket open over a black shirt, black jeans and boots" loading="lazy">
+    </figure>
+  </div>
+
+  <div class="g-buy">
+    <div class="g-specs">
+      <h3>Specifications</h3>
+      <dl>
+        <div><dt>Fill</dt><dd>800-fill-power goose down, responsibly sourced</dd></div>
+        <div><dt>Shell</dt><dd>Two-layer recycled nylon ripstop, 20K waterproof and 20K breathable</dd></div>
+        <div><dt>Lining</dt><dd>Recycled nylon taffeta</dd></div>
+        <div><dt>Warmth</dt><dd>Comfortable to −25 °C / −13 °F</dd></div>
+        <div><dt>Weight</dt><dd>980 g in size M</dd></div>
+        <div><dt>Fit</dt><dd>Regular, hip length, with room for a mid layer</dd></div>
+        <div><dt>Hood</dt><dd>Helmet-compatible, removable</dd></div>
+        <div><dt>Pockets</dt><dd>Seven, with a lift-pass sleeve pocket and an inner goggle pocket</dd></div>
+        <div><dt>Care</dt><dd>Machine wash cold, tumble dry low with dryer balls</dd></div>
+      </dl>
+    </div>
+
+    <form class="buy" id="glacierBuy" data-id="glacier">
+      <p class="buy-way">Cobalt Flame</p>
+      <h3 class="buy-name">Glacier</h3>
+      <p class="buy-price">$1,950</p>
+      <fieldset class="sizes">
+        <legend>Size</legend>
+        <label><input type="radio" name="size" value="S"><span>S</span></label>
+        <label><input type="radio" name="size" value="M" checked><span>M</span></label>
+        <label><input type="radio" name="size" value="L"><span>L</span></label>
+        <label><input type="radio" name="size" value="XL"><span>XL</span></label>
+        <label><input type="radio" name="size" value="XXL"><span>XXL</span></label>
+      </fieldset>
+      <button class="btn btn-light" type="submit">Add to bag</button>
+      <p class="buy-note">Complimentary two-day shipping in the US. Returns within 30 days. Repairs for the life of the jacket.</p>
+    </form>
+  </div>
+</section>
+
+<section class="tiles" aria-label="Two ways to wear it">
+  <a class="tile" href="#glacier">
+    <img src="media/mtn-34.jpg" alt="A skier in the Glacier jacket with black ski trousers and boots" loading="lazy">
+    <span class="tile-copy">
+      <span class="tile-title">On the mountain</span>
+      <span class="ulink">Shop the Glacier</span>
+    </span>
+  </a>
+  <a class="tile" href="#collection">
+    <img src="media/off-hood.jpg" alt="A skier in the Glacier jacket with the hood up, black jeans and boots" loading="lazy">
+    <span class="tile-copy">
+      <span class="tile-title">Off the mountain</span>
+      <span class="ulink">See all nine</span>
+    </span>
+  </a>
+</section>
+
+<section class="promises" aria-label="What comes with every jacket">
+  <div class="promise">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 8C22 8 12 18 12 34v6"/><path d="M12 34c14 0 26-8 26-26"/><path d="M12 34 28 18M18 22v8M24 16v8M30 12v6"/></svg>
+    <h3>Down you can trace</h3>
+    <p>Every jacket carries a lot number for its fill, back to the farm.</p>
+  </div>
+  <div class="promise">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 34 14"/><path d="M34 14c2-6 8-6 8-6s0 6-6 8"/><path d="M8 40c6-2 6-8 12-8s6 6 12 6 6-4 8-4" stroke-dasharray="3 3"/></svg>
+    <h3>Repairs for life</h3>
+    <p>Send it back after any season. We re-stitch, re-fill and return it.</p>
+  </div>
+  <div class="promise">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 16l8 12 5-7 13 19H4Z"/><path d="m18 16 4 9-4-2-4 3"/></svg>
+    <h3>Fitted in Aspen</h3>
+    <p>Private fittings at the showroom, by appointment, all winter.</p>
+  </div>
+</section>
+
+<section class="look" id="lookbook">
+  <header class="sec-head">
+    <p class="kicker">After dark</p>
+    <h2 class="stretch">Lookbook</h2>
+    <p class="sec-sub">Three for the night run. Move the light.</p>
+  </header>
+  <div class="look-grid" id="lookGrid">
+    <figure class="look-card" data-id="midnight">
+      <img class="dim" src="media/jacket-midnight.png" alt="" loading="lazy">
+      <img class="lit" src="media/jacket-midnight.png" alt="Midnight jacket in Black Rosso" loading="lazy">
+      <figcaption><span class="look-name">Midnight</span><span class="look-way">Black Rosso</span><button class="ulink" data-quick="midnight">Quick view</button></figcaption>
+    </figure>
+    <figure class="look-card" data-id="inferno">
+      <img class="dim" src="media/jacket-inferno.png" alt="" loading="lazy">
+      <img class="lit" src="media/jacket-inferno.png" alt="Inferno jacket in Pit Lane Red" loading="lazy">
+      <figcaption><span class="look-name">Inferno</span><span class="look-way">Pit Lane Red</span><button class="ulink" data-quick="inferno">Quick view</button></figcaption>
+    </figure>
+    <figure class="look-card" data-id="eclipse">
+      <img class="dim" src="media/jacket-eclipse.png" alt="" loading="lazy">
+      <img class="lit" src="media/jacket-eclipse.png" alt="Eclipse jacket in Carbon Flame" loading="lazy">
+      <figcaption><span class="look-name">Eclipse</span><span class="look-way">Carbon Flame</span><button class="ulink" data-quick="eclipse">Quick view</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="films" id="films">
+  <header class="sec-head">
+    <p class="kicker">Three short films</p>
+    <h2 class="stretch">On film</h2>
+  </header>
+  <div class="film-row">
+    <button class="film-card" data-film="media/film-apres.mp4" data-title="Après">
+      <img src="media/film-apres-poster.jpg" alt="" loading="lazy">
+      <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6Z"/></svg></span>
+      <span class="film-copy"><span class="film-title">Après</span><span class="film-line">Sunrise summit, first run</span></span>
+    </button>
+    <button class="film-card" data-film="media/film-line.mp4" data-title="The Line">
+      <img src="media/film-line-poster.jpg" alt="" loading="lazy">
+      <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6Z"/></svg></span>
+      <span class="film-copy"><span class="film-title">The Line</span><span class="film-line">One chute, top to bottom</span></span>
+    </button>
+    <button class="film-card" data-film="media/film-home.mp4" data-title="Home Run">
+      <img src="media/film-home-poster.jpg" alt="" loading="lazy">
+      <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6Z"/></svg></span>
+      <span class="film-copy"><span class="film-title">Home Run</span><span class="film-line">Through the aspens, into town</span></span>
+    </button>
+  </div>
+</section>
+
+<section class="list" id="list">
+  <div class="list-copy">
+    <h2 class="stretch">The paddock list</h2>
+    <p>First access to each release and the fitting calendar. Nothing else.</p>
+  </div>
+  <form class="list-form" id="listForm" novalidate>
+    <label for="listEmail">Email address</label>
+    <div class="list-row">
+      <input id="listEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="listMsg">
+      <button class="btn btn-light" type="submit">Join the list</button>
+    </div>
+    <p class="list-msg" id="listMsg" role="status"></p>
+  </form>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="ftr-cols">
+    <div>
+      <h3>Client care</h3>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size guide</a></li>
+        <li><a href="#">Repairs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>The house</h3>
+      <ul>
+        <li><a href="#">Our story</a></li>
+        <li><a href="#films">Films</a></li>
+        <li><a href="#lookbook">Lookbook</a></li>
+        <li><a href="#">Stockists</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Concierge</h3>
+      <ul>
+        <li><a href="mailto:concierge@raceandridge.com">concierge@raceandridge.com</a></li>
+        <li><a href="tel:+19705550121">+1 (970) 555-0121</a></li>
+        <li>Showroom by appointment<br>Aspen, Colorado</li>
+        <li>Monday to Saturday, 9 to 6 MT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-base">
+    <p class="mark mark-ftr">Race <span>&amp;</span> Ridge</p>
+    <ul class="social" aria-label="Social">
+      <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></a></li>
+      <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></a></li>
+      <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 3 2.2 4.8 5 5"/></svg></a></li>
+    </ul>
+    <p class="ftr-legal">© 2026 Race &amp; Ridge. All rights reserved.</p>
+  </div>
+</footer>
+
+<dialog class="qv" id="qv" aria-labelledby="qvName">
+  <button class="icon-btn dlg-x" data-close aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <div class="qv-img"><img id="qvImg" src="" alt=""></div>
+  <form class="buy buy-dark" id="qvBuy">
+    <p class="buy-way" id="qvWay"></p>
+    <h3 class="buy-name" id="qvName"></h3>
+    <p class="qv-desc" id="qvDesc"></p>
+    <p class="buy-price" id="qvPrice"></p>
+    <fieldset class="sizes">
+      <legend>Size</legend>
+      <label><input type="radio" name="size" value="S"><span>S</span></label>
+      <label><input type="radio" name="size" value="M" checked><span>M</span></label>
+      <label><input type="radio" name="size" value="L"><span>L</span></label>
+      <label><input type="radio" name="size" value="XL"><span>XL</span></label>
+      <label><input type="radio" name="size" value="XXL"><span>XXL</span></label>
+    </fieldset>
+    <button class="btn" type="submit">Add to bag</button>
+  </form>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Film">
+  <button class="icon-btn dlg-x" data-close aria-label="Close the film">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <video id="lightboxVideo" controls playsinline></video>
+</dialog>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="icon-btn dlg-x" data-close aria-label="Close menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <nav aria-label="Menu">
+    <a href="#collection" data-close>Collection</a>
+    <a href="#glacier" data-close>Glacier</a>
+    <a href="#lookbook" data-close>Lookbook</a>
+    <a href="#films" data-close>Films</a>
+    <a href="#list" data-close>The paddock list</a>
+  </nav>
+  <p class="menu-foot">concierge@raceandridge.com<br>+1 (970) 555-0121</p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
