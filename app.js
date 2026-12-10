@@ -7,6 +7,8 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 900px)').matches;
+  const phoneMq = matchMedia('(max-width: 700px)');   // phone layout; watched live where the DOM changes
+  const glide = reduce ? 'auto' : 'smooth';
   const usd = n => '$' + n.toLocaleString('en-US');
 
   /* The collection, in rail order (yellow through to white, Glacier in the middle).
@@ -327,6 +329,95 @@
   }, { threshold: .3 }).observe(an);
   drawAnatomy();
 
+  /* phones: hotspots on the jacket + one swipe row of the seven features (JS off: the lists stack) */
+  const anFig = $('.an-jacket', an);
+  const anLeft = $('.an-left', an), anRight = $('.an-right', an);
+  const anTrack = document.createElement('div');
+  anTrack.className = 'ph-track';
+  const anCount = document.createElement('div');
+  anCount.className = 'ph-count';
+  anCount.setAttribute('aria-hidden', 'true');
+  anCount.innerHTML = `<span><b>1</b> / ${anItems.length}</span><span class="ph-line"><i></i></span>`;
+  const anNum = $('b', anCount), anLine = $('.ph-line', anCount);
+  const anDots = anItems.map((li, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ph-dot';
+    b.style.left = (+li.dataset.px * 100) + '%';
+    b.style.top = (+li.dataset.py * 100) + '%';
+    b.setAttribute('aria-label', 'Show: ' + $('h3', li).textContent);
+    b.addEventListener('click', () => centreIn(anTrack, li));
+    anFig.append(b);
+    return b;
+  });
+  function centreIn(box, el) {
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+    box.scrollBy({ left: (r.left + r.width / 2) - (b.left + b.width / 2), behavior: glide });
+  }
+  const nearest = (box, els) => {
+    const b = box.getBoundingClientRect(), mid = b.left + b.width / 2;
+    let best = 0, bestD = Infinity;
+    els.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+    return best;
+  };
+  let anActive = -1;
+  function syncAn() {
+    const i = nearest(anTrack, anItems);
+    const max = anTrack.scrollWidth - anTrack.clientWidth;
+    const f = max > 0 ? clamp(anTrack.scrollLeft / max, 0, 1) : 0;
+    anLine.style.setProperty('--p', ((f * (anItems.length - 1) + 1) / anItems.length).toFixed(3));
+    if (i === anActive) return;
+    anActive = i;
+    anNum.textContent = i + 1;
+    anItems.forEach((li, k) => li.classList.toggle('is-active', k === i));
+    anDots.forEach((d, k) => { d.setAttribute('aria-current', String(k === i)); d.classList.toggle('is-active', k === i); });
+  }
+  let anQueued = false;
+  anTrack.addEventListener('scroll', () => { if (!anQueued) { anQueued = true; requestAnimationFrame(() => { anQueued = false; syncAn(); }); } }, { passive: true });
+  function layoutAn() {
+    if (phoneMq.matches) {
+      anTrack.append(anLeft, anRight);
+      anFig.after(anTrack, anCount);
+      anActive = -1;
+      syncAn();
+    } else if (anTrack.isConnected) {
+      an.insertBefore(anLeft, anFig);
+      anFig.after(anRight);
+      anTrack.remove();
+      anCount.remove();
+      anItems.forEach(li => li.classList.remove('is-active'));
+      drawAnatomy();
+    }
+  }
+  phoneMq.addEventListener('change', layoutAn);
+  layoutAn();
+
+  /* phones: specifications fold behind a disclosure (always open on larger screens, by CSS) */
+  const specs = $('.g-specs');
+  const specsBtn = $('#specsBtn');
+  const setSpecs = open => { specs.classList.toggle('is-shut', !open); specsBtn.setAttribute('aria-expanded', String(open)); };
+  specsBtn.addEventListener('click', () => setSpecs(specsBtn.getAttribute('aria-expanded') !== 'true'));
+  setSpecs(false);
+
+  /* phones: slim buy bar while the Glacier is on screen and its Add to bag button is not (hidden by CSS elsewhere) */
+  const buyBar = $('#buyBar');
+  const buyForm = $('#glacierBuy');
+  const buyBtn = $('.btn', buyForm);
+  let gSeen = false, addSeen = false;
+  const syncBar = () => {
+    const on = gSeen && !addSeen && phoneMq.matches;
+    buyBar.classList.toggle('show', on);
+    buyBar.inert = !on;
+    document.body.classList.toggle('bar-on', on);
+  };
+  new IntersectionObserver(([e]) => { gSeen = e.isIntersecting; syncBar(); }, { rootMargin: `-${hdr.offsetHeight + 1}px 0px 0px 0px` }).observe($('#glacier'));   // under the sticky header does not count
+  new IntersectionObserver(([e]) => { addSeen = e.isIntersecting; syncBar(); }).observe(buyBtn);
+  phoneMq.addEventListener('change', syncBar);
+  $('#buyBarBtn').addEventListener('click', () => {
+    buyForm.scrollIntoView({ behavior: glide, block: 'center' });
+    $('input:checked', buyForm).focus({ preventScroll: true });
+  });
+
   /* the detail loop only runs while it is on screen */
   const detail = $('#detailVideo');
   if (detail && !reduce) {
@@ -349,6 +440,31 @@
     c.style.removeProperty('--mx');
     c.style.removeProperty('--my');
   }));
+
+  /* phones: the centred card is lit, the others dim; three dots under the row */
+  const lookDots = document.createElement('div');
+  lookDots.className = 'ph-dots';
+  lookCards.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Show ' + $('.look-name', c).textContent);
+    b.addEventListener('click', () => centreIn(lookGrid, c));
+    lookDots.append(b);
+  });
+  lookGrid.after(lookDots);
+  const lookDotBtns = $$('button', lookDots);
+  let lookActive = -1, lookQueued = false;
+  function syncLook() {
+    lookQueued = false;
+    const i = nearest(lookGrid, lookCards);
+    if (i === lookActive) return;
+    lookActive = i;
+    lookCards.forEach((c, k) => c.classList.toggle('is-active', k === i));
+    lookDotBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+  }
+  lookGrid.addEventListener('scroll', () => { if (!lookQueued) { lookQueued = true; requestAnimationFrame(syncLook); } }, { passive: true });
+  addEventListener('resize', () => { lookActive = -1; syncLook(); });
+  syncLook();
 
   /* ---------- films ---------- */
   const lightbox = $('#lightbox');

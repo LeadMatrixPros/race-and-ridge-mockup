@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310242B'/%3E%3Cpath d='M32 0v64' stroke='%23F26B1D' stroke-width='3'/%3E%3Crect x='25' y='30' width='14' height='24' rx='7' fill='%2310242B' stroke='%23F26B1D' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro-on")})(document.documentElement)</script>
 </head>
 <body>
@@ -66,6 +66,9 @@
 </header>
 
 <div class="bag" id="bag" popover>
+  <button class="icon-btn dlg-x bag-x" popovertarget="bag" popovertargetaction="hide" aria-label="Close bag">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
   <p class="bag-title">Your bag</p>
   <ul class="bag-list" id="bagList"></ul>
   <p class="bag-empty" id="bagEmpty">Nothing here yet. <a href="#glacier">Start with the Glacier.</a></p>
@@ -190,8 +193,9 @@
 
   <div class="g-buy">
     <div class="g-specs">
+      <button class="ph-specs" id="specsBtn" type="button" aria-expanded="true" aria-controls="specsList">Specifications<span class="ph-pm" aria-hidden="true"></span></button>
       <h3>Specifications</h3>
-      <dl>
+      <dl id="specsList">
         <div><dt>Fill</dt><dd>800-fill-power goose down, responsibly sourced</dd></div>
         <div><dt>Shell</dt><dd>Two-layer recycled nylon ripstop, 20K waterproof and 20K breathable</dd></div>
         <div><dt>Lining</dt><dd>Recycled nylon taffeta</dd></div>
@@ -261,7 +265,7 @@
   <header class="sec-head">
     <p class="kicker">After dark</p>
     <h2 class="stretch">Lookbook</h2>
-    <p class="sec-sub">Three for the night run. Move the light.</p>
+    <p class="sec-sub">Three for the night run. <span class="ph-off">Move the light.</span><span class="ph-on">Swipe through.</span></p>
   </header>
   <div class="look-grid" id="lookGrid">
     <figure class="look-card" data-id="midnight">
@@ -416,8 +420,13 @@
   <p class="menu-foot">concierge@raceandridge.com<br>+1 (970) 555-0121</p>
 </dialog>
 
+<div class="buybar" id="buyBar" inert>
+  <p class="buybar-copy"><span class="buybar-name">Glacier</span> <span aria-hidden="true">·</span> <span>$1,950</span></p>
+  <button class="btn btn-light" type="button" id="buyBarBtn">Add to bag</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
